@@ -1,0 +1,13 @@
+.subckt HBdriver s sd +gt -gt +gb -gb
+¥1 N01 0 out ¥ N02 sf N01 ¥ ¥ ¥ ¥ ¥ ¥ ¥ ¥ ¥ ulator space=fmin mark=fmax
+V1 N01 0 2
+V3 N02 0 1
+B1 fm 0 V=V(out)-1
+R1 s 0 10Meg
+B2 sf 0 V=if(V(s)>=0, if(V(s)<=1, V(s), 1), 0)
+B3 sq 0 V=if(V(rfm)>pi*dt, 1, 0)
+B4 +gt -gt V=if( V(sd)<0.1, if(V(fm)>0, Vcc*V(sq), 0), 0)
+B5 +gb -gb V=if( V(sd)<0.1, if(V(fm)<0, Vcc*V(sq), 0), 0 )
+B6 rfm 0 V=abs(V(fm))
+R2 sd 0 10Meg
+.ends HBdriver
